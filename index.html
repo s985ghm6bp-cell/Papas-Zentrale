@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de" data-s="winter">
+<head>
+<meta charset="utf-8">
+<title>Papas Zentrale</title>
+<meta name="claude:search" content="Eine deutschsprachige Handy-App für Haushalt und Auto: Fristen wie TÜV, Ölwechsel, Verträge und Garantien eintragen, abhaken und in den Kalender übernehmen, dazu eine Liste mit verliehenem Werkzeug. Sieht aus wie eine blaue Autobahn-Entfernungstafel, auf der statt Kilometern die Tage bis zur nächsten Frist stehen. Terminplaner, Erinnerungsliste, Haushaltsmanager.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4da2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zentrale">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Schild;font-weight:600;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2)}
+@font-face{font-family:Schild;font-weight:700;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1a30);--ink:light-dark(#0d1f33,#eef4fb);--mut:light-dark(#4a5b6e,#a9bbd0);--line:light-dark(#d5dde6,#24405f);--feld:light-dark(#fff,#10264a);--blau:#0b4da2;--link:light-dark(#0b4da2,#8fc0ff);--gelb:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,h3{font-family:Schild,"DIN Condensed",Arial,sans-serif;line-height:1.1;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:2px;box-shadow:0 0 0 2px #0d1f33}
+.w{max-width:720px;margin:auto;padding-inline:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;background:var(--blau);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.leer{background:none;color:var(--link);border:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gruss{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(#071633,#1d4378 52%,#eaf3fb 52.2%);color:#0d1f33;display:grid;grid-template-rows:minmax(300px,52%) auto}
+#gruss .bild{position:relative;overflow:hidden}
+#gruss svg{position:absolute;inset:0;width:100%;height:100%}
+#gruss .text{position:relative;margin-top:-3px;background:#eaf3fb;padding:22px 24px 32px;text-align:center}
+#gruss .text p{max-width:34ch;margin:0 auto 14px;font-size:19px;line-height:1.45}
+#gruss .text .von{font:700 24px Schild,Arial,sans-serif}
+#gruss .btn{min-width:230px;font-size:18px;min-height:52px}
+.fl{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,70vh)}}
+</style>
+<div id="gruss" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+  <div class="bild" id="schnee">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="318" cy="62" r="24" fill="#fdf3cf"/><circle cx="308" cy="56" r="22" fill="#0f2750"/>
+      <g fill="#fff"><circle cx="60" cy="50" r="1.6"/><circle cx="130" cy="28" r="1.2"/><circle cx="210" cy="46" r="1.6"/><circle cx="262" cy="22" r="1.2"/><circle cx="372" cy="110" r="1.4"/><circle cx="28" cy="116" r="1.3"/></g>
+      <path d="M-200 300Q-60 230 60 268T300 240T600 280V400H-200Z" fill="#6f95c4"/>
+      <path d="M-200 340Q0 280 130 312T420 296T640 330V400H-200Z" fill="#b5cde8"/>
+      <g id="tannen"></g>
+      <path d="M-200 372Q60 330 220 356T640 350V400H-200Z" fill="#eaf3fb"/>
+      <g fill="#8b98a6"><rect x="92" y="200" width="9" height="172"/><rect x="299" y="200" width="9" height="172"/></g>
+      <g><rect x="52" y="108" width="296" height="150" rx="13" fill="#0b4da2"/><rect x="58" y="114" width="284" height="138" rx="9" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <path d="M52 114Q56 98 78 101Q110 92 150 100Q200 93 250 101Q300 93 328 100Q346 98 348 114Q320 108 290 113Q240 106 200 112Q140 107 100 113Q70 108 52 114Z" fill="#fff"/></g>
+      <g fill="#fff" font-family="Schild,Arial,sans-serif" font-weight="700"><text x="74" y="160" font-size="33">Frohe</text><text x="74" y="196" font-size="33">Weihnachten</text><text x="74" y="236" font-size="33">Papa</text><text x="326" y="196" font-size="33" text-anchor="end">24.</text><text x="326" y="236" font-size="33" text-anchor="end">12.</text></g>
+    </svg>
+  </div>
+  <div class="text">
+    <h2 id="gt" style="position:absolute;clip-path:inset(50%)">Frohe Weihnachten, Papa</h2>
+    <!-- NACHRICHT: hier steht der Gruß an Papa -->
+    <p>Diese App gibt es nur ein einziges Mal, und sie gehört dir. Hier steht ab jetzt, wann was fällig ist und wer gerade dein Werkzeug hat.</p>
+    <p>Hab dich lieb!</p>
+    <p class="von">Laurin</p>
+    <button class="btn" id="grussZu">Zentrale öffnen</button>
+  </div>
+</div>
+
+<style>
+.szene{position:relative;overflow:hidden;background:linear-gradient(var(--h1),var(--h2));color:#0d1f33;--h1:#8fc3ea;--h2:#e4f2fb;--b1:#c3d8ea;--b2:#dfebf5;--b3:#f7fbff;--t:#2f5a55}
+[data-s=fruehling] .szene{--b1:#a9cfae;--b2:#83bb74;--b3:#5fa552;--t:#2f6e3c}
+[data-s=sommer] .szene{--h1:#5fb0ea;--h2:#d5eefb;--b1:#9cc79a;--b2:#6fae5b;--b3:#4c9444;--t:#24613a}
+[data-s=herbst] .szene{--h1:#9cc0d8;--h2:#fbe9cf;--b1:#d3b98a;--b2:#cf9248;--b3:#a8733a;--t:#8a4a22}
+.nacht .szene{color:#fff;--h1:#071633;--h2:#24508a;--b1:#35598a;--b2:#5d82b0;--b3:#8eaccd;--t:#0e2c40}
+.szene>svg{position:absolute;inset:auto 0 0;width:100%;height:260px}
+.kopf{display:flex;align-items:center;gap:12px;padding-top:18px;position:relative}
+.kopf .p{flex:none;width:46px;height:46px;border-radius:9px;background:var(--blau);border:2.5px solid #fff;color:#fff;font:700 32px/40px Schild,Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--blau)}
+.kopf h1{font-size:32px;line-height:1.05}
+.tafel{position:relative;margin-top:16px;padding-bottom:78px}
+.tafel::before,.tafel::after{content:"";position:absolute;top:40px;bottom:14px;width:11px;background:linear-gradient(90deg,#aab5c0,#6f7c89)}
+.tafel::before{left:15%}.tafel::after{right:15%}
+.schild{position:relative;z-index:1;background:var(--blau);border-radius:16px;padding:6px;box-shadow:0 3px 0 #083a7c}
+.schild ol{list-style:none;margin:0;padding:10px 6px;border:3px solid #fff;border-radius:11px}
+.schild button,.schild .z{width:100%;min-height:50px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:5px 10px;color:#fff;text-align:left;font:600 25px/1.1 Schild,"DIN Condensed",Arial,sans-serif;border-radius:6px}
+.schild button span:first-child,.schild .z span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schild b{font-weight:700;white-space:nowrap}
+.schild .warn{background:var(--gelb);color:#111}
+.schild .plus b{font-size:18px;font-weight:600}
+</style>
+<header class="szene">
+  <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 120Q140 60 300 104T620 80T800 110V260H0Z" fill="var(--b1)"/>
+    <path d="M0 170Q200 110 380 156T800 140V260H0Z" fill="var(--b2)"/>
+    <g id="baeume" fill="var(--t)"></g>
+    <path d="M0 214Q240 186 460 204T800 196V260H0Z" fill="var(--b3)"/>
+    <path d="M0 236H800V260H0Z" fill="#4d5863"/><path d="M0 249H800" stroke="#fff" stroke-width="3" stroke-dasharray="34 26"/>
+    <g fill="#9aa6b2"><path d="M0 219H800V227H0Z"/><path d="M0 219H800V221.500H0Z" fill="#d9e0e6"/><g id="pfosten"></g></g>
+  </svg>
+  <div class="w">
+    <div class="kopf"><div class="p" aria-hidden="true">P</div><div><h1>Papas Zentrale</h1><p id="heute"></p></div></div>
+    <div class="tafel"><div class="schild"><ol id="tafel" aria-label="Das steht als Nächstes an"></ol></div></div>
+  </div>
+</header>
+
+<style>
+main{padding-top:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:4px 16px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);font-weight:600}
+.chips [aria-pressed=true]{background:var(--blau);border-color:var(--blau);color:#fff}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.eintrag{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:8px 0;border-radius:8px}
+.eintrag.ohne{grid-template-columns:minmax(0,1fr)}
+.eintrag strong{display:block;font:600 20px/1.2 Schild,Arial,sans-serif;overflow-wrap:anywhere}
+.eintrag small{display:block;font-size:15px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+.eintrag em{font-style:normal;font-weight:600;color:var(--ink)}
+.eintrag .drueber{background:var(--gelb);color:#111;padding:1px 7px;border-radius:4px}
+.tun{display:grid;gap:4px}
+.tun button{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);font-weight:600;font-size:15px}
+.leerstand{padding:14px 0 6px}
+.leerstand h2,.block h2{font-size:24px;margin-bottom:6px}
+.leerstand p,.block p{color:var(--mut);max-width:58ch}
+.vor{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vor button{min-height:44px;padding:0 14px;border-radius:8px;border:2px dashed var(--line);font-weight:600}
+.block{padding:18px 0;border-bottom:1px solid var(--line)}
+.block .reihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.block textarea{margin-top:12px}
+details{margin-top:18px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--link);cursor:pointer}
+</style>
+<main class="w">
+  <section id="s-fristen">
+    <div class="chips" id="filter" role="group" aria-label="Nach Art filtern"></div>
+    <ul class="liste" id="lf"></ul>
+    <div class="leerstand" id="leer-f"><h2 id="leer-ft"></h2><p id="leer-fp"></p><div class="vor" id="vorlagen"></div></div>
+  </section>
+  <section id="s-werkzeug" hidden>
+    <ul class="liste" id="lw"></ul>
+    <div class="leerstand" id="leer-w"><h2>Alles Werkzeug ist da</h2><p>Leihst du etwas aus, trag es über „Eintragen“ ein. Dann steht hier, wer es hat und seit wann.</p></div>
+    <details id="zurueck"><summary>Schon zurück</summary><ul class="liste" id="lz"></ul></details>
+  </section>
+  <section id="s-mehr" hidden>
+    <div class="block"><h2>Verträge</h2><p id="kosten"></p></div>
+    <div class="block" id="installieren"><h2>Auf den Startbildschirm</h2><p>iPhone: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Android: in Chrome das Menü mit den drei Punkten öffnen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p></div>
+    <div class="block"><h2>Sicherung</h2><p>Deine Einträge liegen nur auf diesem Gerät. Kopiere ab und zu eine Sicherung und schick sie dir selbst, zum Beispiel per Mail. Auf einem neuen Handy fügst du sie hier wieder ein.</p>
+      <div class="reihe"><button class="btn" id="sichern">Sicherung kopieren</button><button class="btn leer" id="einspielen">Sicherung einspielen</button></div>
+      <div id="sbox" hidden><textarea id="stext" rows="4" aria-label="Text der Sicherung"></textarea><div class="reihe"><button class="btn" id="slos">Einträge ersetzen</button></div></div></div>
+    <div class="block" style="border:0"><h2>Weihnachten 2026</h2><p>Die Nachricht vom ersten Öffnen.</p><div class="reihe"><button class="btn leer" id="nochmal">Nochmal ansehen</button></div></div>
+  </section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:4px;align-items:center;padding-block:8px;padding-inline:10px}
+nav a{min-height:50px;display:grid;place-content:center;justify-items:center;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current]{color:var(--link);box-shadow:inset 0 -3px var(--link);border-radius:0}
+nav .btn{background:var(--gelb);color:#111;min-height:50px;padding:0 16px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(560px,100%);max-width:100%;max-height:92dvh;border-radius:16px;overflow:auto}
+dialog::backdrop{background:#071633b3}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
+dialog form{padding:20px 18px 22px;display:grid;gap:15px}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog h2{font-size:27px}
+.x{width:44px;height:44px;font-size:28px;line-height:1;border-radius:8px}
+label,legend{font-weight:600;display:block;padding:0}
+label input,label select,label textarea,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--feld);font-weight:400;font-size:17px;-webkit-appearance:none;appearance:none}
+label select{background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(-45deg,#0000 50%,currentColor 50%);background-size:7px 7px;background-position:right 18px center,right 12px center;background-repeat:no-repeat;padding-right:34px}
+.hin{font-size:15px;color:var(--mut)}
+fieldset{border:0;margin:0;padding:0}
+.arten{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.arten label{position:relative}.arten input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;min-height:0}
+.arten span{display:block;padding:9px 14px;border:2px solid var(--line);border-radius:22px;min-height:44px}
+.arten :checked+span{background:var(--blau);border-color:var(--blau);color:#fff}.arten :focus-visible+span{outline:3px solid var(--gelb);outline-offset:2px}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fuss{display:flex;flex-wrap:wrap;gap:10px}.fuss .btn{flex:1 1 150px}
+.weg{color:light-dark(#b3151b,#ff9c96);min-height:44px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:86px;z-index:20;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#0d1f33;color:#fff;border:1px solid #4b6a8c;border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;min-height:52px}
+#toast button{color:var(--gelb);font-weight:600;min-height:44px;padding:0 10px}
+</style>
+<nav aria-label="Bereiche"><div class="w"><a href="#fristen">Fristen</a><a href="#werkzeug">Werkzeug</a><a href="#mehr">Mehr</a><button class="btn" id="neu">Eintragen</button></div></nav>
+
+<dialog id="df" aria-labelledby="dft"><form id="ff" autocomplete="off">
+  <header><h2 id="dft">Neue Frist</h2><button type="button" class="x" data-zu aria-label="Schließen">×</button></header>
+  <fieldset><legend>Art</legend><div class="arten" id="arten"></div></fieldset>
+  <label>Was?<input id="f-name" required maxlength="60" placeholder="z. B. Ölwechsel"></label>
+  <div><label><span id="f-dl">Fällig am</span><input id="f-datum" type="date" required min="2000-01-01" max="2099-12-31"></label><p class="hin" id="f-hin" hidden></p></div>
+  <div class="zwei">
+    <label>Wiederholen<select id="f-rep"><option value="0">Nein</option><option value="1">Jeden Monat</option><option value="3">Alle 3 Monate</option><option value="6">Alle 6 Monate</option><option value="12">Jedes Jahr</option><option value="24">Alle 2 Jahre</option></select></label>
+    <label>Vorwarnen<select id="f-vor"><option value="7">1 Woche vorher</option><option value="14">2 Wochen vorher</option><option value="30">1 Monat vorher</option><option value="60">2 Monate vorher</option></select></label>
+  </div>
+  <label id="f-kl">Kosten im Monat in Euro<input id="f-kosten" inputmode="decimal" placeholder="z. B. 24,99" maxlength="10"></label>
+  <label>Notiz<textarea id="f-notiz" rows="2" maxlength="400"></textarea></label>
+  <div class="fuss"><button class="btn">Speichern</button></div>
+  <div id="f-mehr" hidden><p class="hin" id="f-kal"></p><div class="fuss" style="margin-top:10px"><button type="button" class="btn leer" id="f-ics">Kalenderdatei</button><a class="btn leer" id="f-goo" target="_blank" rel="noopener">Google Kalender</a></div><button type="button" class="weg" id="f-weg" style="margin-top:12px">Frist löschen</button></div>
+</form></dialog>
+
+<dialog id="dw" aria-labelledby="dwt"><form id="fw" autocomplete="off">
+  <header><h2 id="dwt">Werkzeug verliehen</h2><button type="button" class="x" data-zu aria-label="Schließen">×</button></header>
+  <label>Was?<input id="w-was" required maxlength="60" placeholder="z. B. Bohrmaschine"></label>
+  <label>An wen?<input id="w-wer" required maxlength="60"></label>
+  <label>Seit wann?<input id="w-seit" type="date" required min="2000-01-01" max="2099-12-31"></label>
+  <label>Notiz<textarea id="w-notiz" rows="2" maxlength="400" placeholder="z. B. mit Koffer und zweitem Akku"></textarea></label>
+  <div class="fuss"><button class="btn">Speichern</button></div>
+  <div id="w-mehr" hidden><button type="button" class="btn leer" id="w-text">Nachfrage-Text kopieren</button><br><button type="button" class="weg" id="w-weg" style="margin-top:12px">Eintrag löschen</button></div>
+</form></dialog>
+
+<dialog id="de" aria-labelledby="det"><form id="fe">
+  <header><h2 id="det">Erledigt</h2><button type="button" class="x" data-zu aria-label="Schließen">×</button></header>
+  <label>Nächstes Mal am<input id="e-datum" type="date" required min="2000-01-01" max="2099-12-31"></label>
+  <div class="fuss"><button class="btn">Weiter geht’s</button><button type="button" class="btn leer" id="e-ende">Kommt nicht wieder</button></div>
+</form></dialog>
+<style>
+#di .innen{padding:22px 18px;display:grid;gap:14px}
+#di ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+#di li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;font-size:18px;line-height:1.35}
+#di li::before{content:counter(s);width:36px;height:36px;border-radius:7px;background:var(--blau);color:#fff;font:700 21px/36px Schild,Arial,sans-serif;text-align:center}
+#di li svg{width:22px;height:22px;vertical-align:-4px;margin:0 2px}
+#di small{display:block;font-size:15px;color:var(--mut)}
+</style>
+<dialog id="di" aria-labelledby="dit"><div class="innen">
+  <h2 id="dit">Hol dir die App aufs Handy</h2>
+  <p>Mach das am besten zuerst, dann landen deine Einträge gleich in der App.</p>
+  <button class="btn" id="di-los" hidden>App installieren</button>
+  <ol id="di-and" hidden><li><span>Oben rechts auf die drei Punkte tippen</span></li><li><span>„Zum Startbildschirm hinzufügen“ auswählen</span></li><li><span>„Installieren“ antippen</span></li></ol>
+  <ol id="di-ios" hidden><li><span>Auf „Teilen“ <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9H4v11h14V9h-3M11 14V2M7.500 5.500 11 2l3.500 3.500"/></svg> tippen<small>Bei neueren iPhones erst unten auf die drei Punkte</small></span></li><li><span>„Zum Home-Bildschirm“ auswählen</span></li><li><span>„Hinzufügen“ antippen</span></li></ol>
+  <button class="btn leer" data-zu id="di-zu">Später</button>
+</div></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tb">Rückgängig</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='papas-zentrale',GRUSS='papas-zentrale-gruss';
+const ARTEN={auto:'Auto',haus:'Haus',vertrag:'Vertrag',garantie:'Garantie',sonst:'Sonstiges'};
+const DATUMSFELD={vertrag:'Kündigen bis',garantie:'Garantie bis'};
+const NOTIZ={auto:'z. B. Werkstatt, Kilometerstand',haus:'z. B. Firma und Telefonnummer',vertrag:'z. B. Kundennummer, wie kündigen',garantie:'Wo liegt der Kassenbon?',sonst:''};
+const eigen=!window.claude&&(()=>{try{return top===self}catch{return false}})();
+
+// Datum: immer lokale Kalendertage
+const zwei=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+zwei(d.getMonth()+1)+'-'+zwei(d.getDate());
+const tag=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const heute=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const bis=s=>Math.round((tag(s)-heute())/864e5);
+const plusTage=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const plusMon=(s,n)=>{const d=tag(s),z=new Date(d.getFullYear(),d.getMonth()+n,1);z.setDate(Math.min(d.getDate(),new Date(z.getFullYear(),z.getMonth()+1,0).getDate()));return iso(z)};
+const schoen=s=>tag(s).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const mz=(n,a,b)=>n+' '+(n===1?a:b);
+const spanne=n=>n<60?mz(n,'Tag','Tage'):n<700?mz(Math.round(n/30.44),'Monat','Monate'):mz(Math.round(n/365.25),'Jahr','Jahre');
+const rest=n=>n===0?'heute':n===1?'morgen':n<0?spanne(-n)+' drüber':spanne(n);
+const euro=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+
+// Speicher
+const D=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(tag(s));
+const T=(s,n)=>String(s??'').slice(0,n);
+const neuId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sauber=r=>({v:1,
+  fristen:(Array.isArray(r?.fristen)?r.fristen:[]).filter(f=>f&&D(f.datum)&&f.name).map(f=>({id:T(f.id||neuId(),24),name:T(f.name,60),art:Object.hasOwn(ARTEN,f.art)?f.art:'sonst',datum:f.datum,rep:+f.rep||0,vor:+f.vor||30,kosten:+f.kosten||0,notiz:T(f.notiz,400),zuletzt:D(f.zuletzt)?f.zuletzt:''})),
+  werkzeug:(Array.isArray(r?.werkzeug)?r.werkzeug:[]).filter(w=>w&&w.was&&D(w.seit)).map(w=>({id:T(w.id||neuId(),24),was:T(w.was,60),wer:T(w.wer,60),seit:w.seit,notiz:T(w.notiz,400),zurueck:D(w.zurueck)?w.zurueck:''}))});
+let S=sauber(null);
+const lade=()=>{try{S=sauber(JSON.parse(localStorage.getItem(KEY)))}catch{}};
+const merke=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Speichern klappt in diesem Browser nicht')}zeige()};
+const aendere=(fn,text)=>{const alt=JSON.stringify(S);fn();merke();if(text)toast(text,()=>{S=sauber(JSON.parse(alt));merke()})};
+
+let tt,zurueckFn;
+const toast=(t,fn)=>{$('#tt').textContent=t;zurueckFn=fn;$('#tb').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,fn?8000:3500)};
+$('#tb').onclick=()=>{$('#toast').hidden=true;zurueckFn?.()};
+const kopiere=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok);return true}catch{return false}};
+
+// Plakette: Farbe nach Jahr wie bei der HU-Plakette, Balken steht wie der Stundenzeiger auf dem Monat
+const PF=[['#2f74c8','#fff'],['#f7ca18','#111'],['#8a5a3c','#fff'],['#f39ab9','#111'],['#3f9b4f','#fff'],['#f3862b','#111']];
+const plakette=s=>{const d=tag(s),j=d.getFullYear(),m=d.getMonth()+1,[f,t]=PF[((j-2026)%6+6)%6],p=g=>{const a=g*Math.PI/180;return(28+24.5*Math.sin(a)).toFixed(1)+' '+(28-24.5*Math.cos(a)).toFixed(1)};
+return`<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="${f}" stroke="#111" stroke-width="1.500"/><path d="M${p(m*30-28)}A24.500 24.500 0 0 1 ${p(m*30+28)}" fill="none" stroke="#111" stroke-width="5"/><g fill="${t}" text-anchor="middle" font-family="Schild,Arial" font-weight="700"><text x="28" y="20" font-size="13">${m}</text><text x="28" y="41" font-size="22">${zwei(j%100)}</text></g></svg>`};
+
+const VORLAGEN=[{n:'TÜV',a:'auto',r:24,v:60},{n:'Ölwechsel',a:'auto',r:12,v:14},{n:'Reifenwechsel',a:'auto',r:6,v:14},{n:'Kfz-Versicherung',a:'vertrag',r:12,v:30,d:'11-30'},{n:'Heizung warten',a:'haus',r:12,v:30},{n:'Rauchmelder testen',a:'haus',r:12,v:7},{n:'Handyvertrag',a:'vertrag',r:0,v:30},{n:'Personalausweis',a:'sonst',r:0,v:60}];
+let bereich='fristen',filter='alle';
+const offen=()=>S.fristen.slice().sort((a,b)=>a.datum<b.datum?-1:a.datum>b.datum?1:0);
+const weg=()=>S.werkzeug.filter(w=>!w.zurueck).sort((a,b)=>a.seit<b.seit?-1:1);
+const summe=()=>S.fristen.reduce((s,f)=>s+(f.art==='vertrag'?f.kosten:0),0);
+
+function zeige(){
+  const h=heute(),mo=h.getMonth(),std=new Date().getHours();
+  document.documentElement.dataset.s=['winter','winter','fruehling','fruehling','fruehling','sommer','sommer','sommer','herbst','herbst','herbst','winter'][mo];
+  document.documentElement.classList.toggle('nacht',std<6||std>=20);
+  $('#heute').textContent=h.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  for(const b of['fristen','werkzeug','mehr'])$('#s-'+b).hidden=b!==bereich;
+  $$('nav a').forEach(a=>a.hash==='#'+bereich?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+
+  const F=offen(),W=weg(),z=(l,r,x='',c='')=>`<li><button ${x} class="${c}"><span>${E(l)}</span><b>${E(r)}</b></button></li>`,fest=(l,r)=>`<li><div class="z"><span>${E(l)}</span><b>${E(r)}</b></div></li>`;
+  $('#tafel').innerHTML=bereich==='mehr'?fest('Fristen',F.length)+fest('Verliehen',W.length)+fest('Verträge im Monat',euro(summe()))
+    :bereich==='werkzeug'?(W.slice(0,4).map(w=>z(w.was,w.wer,`data-w="${E(w.id)}"`)).join('')||fest('Werkzeug','alles da'))
+    :F.length?F.slice(0,4).map(f=>{const n=bis(f.datum);return z(f.name,rest(n),`data-f="${E(f.id)}"`,n<0?'warn':'')}).join('')
+    :VORLAGEN.slice(0,4).map((v,i)=>z(v.n,'eintragen',`data-v="${i}"`,'plus')).join('');
+
+  $('#filter').hidden=!F.length;
+  if(filter!=='alle'&&!F.some(f=>f.art===filter))filter='alle';
+  $('#filter').innerHTML=[['alle','Alle'],...Object.entries(ARTEN).filter(([k])=>F.some(f=>f.art===k))].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===filter}">${n}</button>`).join('');
+  $('#lf').innerHTML=F.filter(f=>filter==='alle'||f.art===filter).map(f=>{const n=bis(f.datum),k=n<0?'drueber':'';
+    return`<li><button class="eintrag" data-f="${E(f.id)}">${plakette(f.datum)}<span><strong>${E(f.name)}</strong><small><em class="${k}">${n<0||n<2?E(rest(n)):'in '+E(rest(n).replace(/(Tage|Monate|Jahre)$/,'$1n').replace('Tagen','Tagen'))}</em> · ${E(DATUMSFELD[f.art]?DATUMSFELD[f.art].toLowerCase().replace('garantie','Garantie')+' ':'')}${E(schoen(f.datum))}</small>${f.notiz||f.kosten?`<small>${E([f.kosten?euro(f.kosten)+' im Monat':'',f.notiz].filter(Boolean).join(' · '))}</small>`:''}</span></button><div class="tun"><button data-e="${E(f.id)}" aria-label="${E(f.name)} erledigt">Erledigt</button></div></li>`}).join('');
+  const rest_v=VORLAGEN.map((v,i)=>[v,i]).filter(([v])=>!F.some(f=>f.name.toLowerCase()===v.n.toLowerCase()));
+  $('#leer-f').hidden=!rest_v.length||filter!=='alle';
+  $('#leer-ft').textContent=F.length?'Noch was vergessen?':'Was darfst du nicht verpassen?';
+  $('#leer-fp').textContent=F.length?'':'Tippe an, was auf dich zutrifft, und trag das Datum ein. Danach zeigt die Tafel oben, wie lange es noch hin ist.';
+  $('#vorlagen').innerHTML=rest_v.map(([v,i])=>`<button data-v="${i}">${E(v.n)}</button>`).join('');
+
+  $('#lw').innerHTML=W.map(w=>`<li><button class="eintrag ohne" data-w="${E(w.id)}"><span><strong>${E(w.was)}</strong><small><em>${E(w.wer)}</em> · ${bis(w.seit)>=0?'seit heute':'seit '+E(spanne(-bis(w.seit)).replace(/(Tage|Monate|Jahre)$/,'$1n'))}</small>${w.notiz?`<small>${E(w.notiz)}</small>`:''}</span></button><div class="tun"><button data-z="${E(w.id)}" aria-label="${E(w.was)} ist zurück">Zurück</button></div></li>`).join('');
+  $('#leer-w').hidden=!!W.length;
+  const Z=S.werkzeug.filter(w=>w.zurueck).sort((a,b)=>a.zurueck<b.zurueck?1:-1).slice(0,20);
+  $('#zurueck').hidden=!Z.length;
+  $('#lz').innerHTML=Z.map(w=>`<li><button class="eintrag ohne" data-w="${E(w.id)}"><span><strong>${E(w.was)}</strong><small>${E(w.wer)} · zurück am ${E(schoen(w.zurueck))}</small></span></button></li>`).join('');
+
+  const s=summe(),v=S.fristen.filter(f=>f.art==='vertrag').length;
+  $('#kosten').textContent=s?`${mz(v,'Vertrag','Verträge')}, zusammen ${euro(s)} im Monat und ${euro(s*12)} im Jahr.`:'Trag bei deinen Verträgen die Kosten im Monat ein. Hier steht dann, was sie zusammen kosten.';
+}
+
+// Fenster: Frist
+let id=null;
+$('#arten').innerHTML=Object.entries(ARTEN).map(([k,n])=>`<label><input type="radio" name="art" id="art-${k}" value="${k}"><span>${n}</span></label>`).join('');
+const art=()=>$('#ff').elements.art.value;
+const passeAn=()=>{const a=art();$('#f-dl').textContent=DATUMSFELD[a]||'Fällig am';$('#f-kl').hidden=a!=='vertrag';$('#f-notiz').placeholder=NOTIZ[a]||'';
+  const tuev=/t[üu]e?v|\bhu\b/i.test($('#f-name').value);$('#f-hin').hidden=!tuev;$('#f-hin').textContent='Steht auf der Plakette: oben der Monat, in der Mitte das Jahr. Nimm den letzten Tag des Monats.'};
+const fuelleF=f=>{$('#art-'+(f.art||'auto')).checked=true;$('#f-name').value=f.name||'';$('#f-datum').value=f.datum||'';$('#f-rep').value=String(f.rep??0);$('#f-vor').value=String(f.vor??30);$('#f-kosten').value=f.kosten?String(f.kosten).replace('.',','):'';$('#f-notiz').value=f.notiz||'';passeAn()};
+const erinnerTag=f=>{const d=plusTage(tag(f.datum),-f.vor),h=heute();return d<h?h:d};
+const kalText=f=>f.name+': '+(DATUMSFELD[f.art]||'fällig am')+' '+schoen(f.datum);
+function oeffneF(i,vor){
+  id=i;const f=i?S.fristen.find(x=>x.id===i):null;if(i&&!f)return;
+  $('#dft').textContent=f?'Frist ändern':'Neue Frist';fuelleF(f||vor||{art:filter==='alle'?'auto':filter});
+  $('#f-mehr').hidden=!f;
+  if(f){const d=erinnerTag(f),e=plusTage(d,1);
+    $('#f-kal').textContent=(f.zuletzt?'Zuletzt erledigt am '+schoen(f.zuletzt)+'. ':'')+'Für eine echte Erinnerung aufs Handy: Kalendereintrag am '+schoen(iso(d))+'.';
+    $('#f-goo').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(kalText(f))+'&dates='+iso(d).replace(/-/g,'')+'/'+iso(e).replace(/-/g,'')+'&details='+encodeURIComponent(f.notiz)}
+  $('#df').showModal();$('#df').scrollTop=0;if(!f)(vor?$('#f-datum'):$('#f-name')).focus()}
+const ausVorlage=v=>{let d='';if(v.d){const j=heute().getFullYear();d=j+'-'+v.d;if(bis(d)<0)d=j+1+'-'+v.d}return{name:v.n,art:v.a,rep:v.r,vor:v.v,datum:d}};
+$('#ff').addEventListener('input',passeAn);
+$('#ff').onsubmit=e=>{e.preventDefault();const k=parseFloat($('#f-kosten').value.replace(/\.(?=\d{3})/g,'').replace(',','.'));
+  const n={name:$('#f-name').value.trim(),art:art(),datum:$('#f-datum').value,rep:+$('#f-rep').value,vor:+$('#f-vor').value,kosten:art()==='vertrag'&&k>0?Math.round(k*100)/100:0,notiz:$('#f-notiz').value.trim()};
+  if(!n.name||!D(n.datum))return;const i=id;$('#df').close();
+  aendere(()=>{const f=S.fristen.find(x=>x.id===i);f?Object.assign(f,n):S.fristen.push({id:neuId(),zuletzt:'',...n})},i?'Gespeichert':n.name+' ist eingetragen')};
+$('#f-weg').onclick=()=>{const i=id;$('#df').close();aendere(()=>S.fristen=S.fristen.filter(f=>f.id!==i),'Frist gelöscht')};
+
+// Kalenderdatei
+let dl=null;window.claude?.use?.('downloads').then(d=>{dl=d;$('#f-ics').hidden=!d},()=>{});
+if(!eigen)$('#f-ics').hidden=true;
+$('#f-ics').onclick=async()=>{const f=S.fristen.find(x=>x.id===id);if(!f)return;
+  const t=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),d=iso(erinnerTag(f)).replace(/-/g,''),j=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Papas Zentrale//DE','BEGIN:VEVENT','UID:'+f.id+'-'+f.datum+'@papas-zentrale','DTSTAMP:'+j,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+t(kalText(f)),'DESCRIPTION:'+t(f.notiz),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t(kalText(f)),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const name='erinnerung-'+f.datum+'.ics';
+  if(dl){try{await dl.save({filename:name,data:new Blob([x],{type:'text/calendar'})})}catch{toast('Datei wurde nicht gespeichert')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+
+// Erledigt
+function erledigt(i){const f=S.fristen.find(x=>x.id===i);if(!f)return;
+  if(!f.rep)return aendere(()=>S.fristen=S.fristen.filter(x=>x.id!==i),f.name+' ist erledigt');
+  id=i;let n=1;while(bis(plusMon(f.datum,f.rep*n))<=0)n++;
+  $('#det').textContent=f.name+' erledigt';$('#e-datum').value=plusMon(f.datum,f.rep*n);$('#de').showModal()}
+$('#fe').onsubmit=e=>{e.preventDefault();const i=id,d=$('#e-datum').value;if(!D(d))return;$('#de').close();aendere(()=>{const f=S.fristen.find(x=>x.id===i);if(f){f.datum=d;f.zuletzt=iso(heute())}},'Erledigt. Nächstes Mal am '+schoen(d))};
+$('#e-ende').onclick=()=>{const i=id;$('#de').close();aendere(()=>S.fristen=S.fristen.filter(x=>x.id!==i),'Erledigt')};
+
+// Fenster: Werkzeug
+function oeffneW(i){id=i;const w=i?S.werkzeug.find(x=>x.id===i):null;if(i&&!w)return;
+  $('#dwt').textContent=w?'Eintrag ändern':'Werkzeug verliehen';$('#w-was').value=w?.was||'';$('#w-wer').value=w?.wer||'';$('#w-seit').value=w?.seit||iso(heute());$('#w-notiz').value=w?.notiz||'';
+  $('#w-mehr').hidden=!w;$('#w-text').hidden=!!w?.zurueck;$('#dw').showModal();$('#dw').scrollTop=0;if(!w)$('#w-was').focus()}
+$('#fw').onsubmit=e=>{e.preventDefault();const n={was:$('#w-was').value.trim(),wer:$('#w-wer').value.trim(),seit:$('#w-seit').value,notiz:$('#w-notiz').value.trim()};
+  if(!n.was||!n.wer||!D(n.seit))return;const i=id;$('#dw').close();aendere(()=>{const w=S.werkzeug.find(x=>x.id===i);w?Object.assign(w,n):S.werkzeug.push({id:neuId(),zurueck:'',...n})},i?'Gespeichert':n.was+' ist bei '+n.wer)};
+$('#w-weg').onclick=()=>{const i=id;$('#dw').close();aendere(()=>S.werkzeug=S.werkzeug.filter(w=>w.id!==i),'Eintrag gelöscht')};
+$('#w-text').onclick=async()=>{const w=S.werkzeug.find(x=>x.id===id),t=`Hi ${w.wer}, hast du noch was von mir? Ich hab dir am ${schoen(w.seit)} etwas geliehen: ${w.was}. Bräuchte ich mal wieder. Danke!`;$('#dw').close();if(!await kopiere(t,'Text kopiert, jetzt nur noch einfügen'))toast('Kopieren klappt in diesem Browser nicht')};
+
+// Sicherung
+const zeigSicherung=(t,laden)=>{$('#sbox').hidden=false;$('#stext').value=t;$('#slos').hidden=!laden;$('#stext').focus();if(t)$('#stext').select()};
+$('#sichern').onclick=async()=>{const t=JSON.stringify(S);if(await kopiere(t,'Sicherung kopiert'))$('#sbox').hidden=true;else zeigSicherung(t,false)};
+$('#einspielen').onclick=()=>zeigSicherung('',true);
+$('#slos').onclick=()=>{let r;try{r=JSON.parse($('#stext').value)}catch{}if(!Array.isArray(r?.fristen))return toast('Das ist keine Sicherung aus dieser App');$('#sbox').hidden=true;aendere(()=>S=sauber(r),'Sicherung eingespielt')};
+
+// Bedienung
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('zu'in d)b.closest('dialog').close();else if(d.f)oeffneF(d.f);else if(d.w)oeffneW(d.w);else if(d.v)oeffneF(null,ausVorlage(VORLAGEN[d.v]));else if(d.e)erledigt(d.e);
+  else if(d.k){filter=d.k;zeige()}else if(d.z){const w=S.werkzeug.find(x=>x.id===d.z);aendere(()=>w.zurueck=iso(heute()),w.was+' ist wieder da')}});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&e.detail){const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)d.close()}}));
+$('#neu').onclick=()=>bereich==='werkzeug'?oeffneW(null):oeffneF(null);
+const route=()=>{const h=location.hash.slice(1);bereich=['fristen','werkzeug','mehr'].includes(h)?h:'fristen';zeige();scrollTo(0,0)};
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===KEY){lade();zeige()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)zeige()});
+
+// Bilder
+const tanne=(x,y,g,f,s)=>{let o='';for(let i=0;i<3;i++){const w=g*(.3+.16*i),t=y-g+i*g*.24;o+=`<path d="M${x} ${t}L${x+w} ${t+g*.42}H${x-w}Z" fill="${f}"/>`+(s?`<path d="M${x} ${t}L${x+w*.5} ${t+g*.2}Q${x} ${t+g*.12} ${x-w*.5} ${t+g*.2}Z" fill="${s}"/>`:'')}return o};
+$('#baeume').innerHTML=[[30,212,60],[74,214,42],[118,208,54],[668,204,58],[712,206,44],[762,204,66]].map(([x,y,g])=>tanne(x,y,g,'var(--t)')).join('');
+$('#pfosten').innerHTML=Array.from({length:14},(_,i)=>`<rect x="${20+i*60}" y="221" width="5" height="16"/>`).join('');
+$('#tannen').innerHTML=[[24,356,92],[70,350,60],[352,350,84],[392,352,62],[-30,360,80],[440,352,90]].map(([x,y,g])=>tanne(x,y,g,'#17425a','#f4f9fe')).join('');
+$('#schnee').insertAdjacentHTML('beforeend',Array.from({length:26},(_,i)=>{const g=3+i%4;return`<i class="fl" style="left:${(i*37)%100}%;width:${g}px;height:${g}px;opacity:${.5+.12*(i%4)};animation-duration:${7+(i*5)%8}s;animation-delay:-${(i*3)%13}s"></i>`}).join(''));
+
+// Gruß
+const zeigGruss=()=>{$('#gruss').hidden=false;$('#gruss').scrollTop=0;$('#grussZu').focus({preventScroll:true})};
+$('#grussZu').onclick=()=>{$('#gruss').hidden=true;try{localStorage.setItem(GRUSS,'1')}catch{}holApp()};
+
+// Auf den Startbildschirm: Android per Knopf, iPhone per Anleitung
+const appModus=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1),android=/android/i.test(navigator.userAgent);
+let frage=null,spaeter=false;
+const zeigWeg=()=>{$('#di-los').hidden=!frage;$('#di-and').hidden=ios||!!frage;$('#di-ios').hidden=!ios};
+function holApp(){if(!eigen||appModus||spaeter||!(ios||android)||$('dialog[open]')||!$('#gruss').hidden)return;zeigWeg();$('#di').showModal()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;zeigWeg()});
+addEventListener('appinstalled',()=>{spaeter=true;if($('#di').open)$('#di').close();toast('Fertig, die App liegt jetzt auf deinem Startbildschirm')});
+$('#di').addEventListener('close',()=>spaeter=true);
+$('#di-los').onclick=async()=>{const f=frage;frage=null;try{await f.prompt();const w=await f.userChoice;if(w.outcome==='accepted')$('#di').close();else zeigWeg()}catch{zeigWeg()}};
+$('#nochmal').onclick=zeigGruss;
+let gesehen=false;try{gesehen=!!localStorage.getItem(GRUSS)}catch{}
+if(!gesehen)zeigGruss();
+
+if(!eigen||matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('#installieren').hidden=true;
+if(eigen&&isSecureContext){navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
+lade();route();if(gesehen)holApp();
+
+// Offenes Fenster über eine neue Version retten
+const h=window.claude?.hot,felder=()=>$$('dialog[open] input,dialog[open] select,dialog[open] textarea').map(e=>[e.id,e.type==='radio'?e.checked:e.value]);
+h?.snapshot?.(()=>{const o=$('dialog[open]');return o?{o:o.id,id,w:felder()}:{}});
+h?.ready?.(d=>{if(!d?.o)return;d.o==='dw'?oeffneW(d.id):d.o==='df'?oeffneF(d.id):erledigt(d.id);d.w.forEach(([i,v])=>{const e=document.getElementById(i);if(e)typeof v==='boolean'?e.checked=v:e.value=v});passeAn()});
+}
+</script>
+</body>
+</html>

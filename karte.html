@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Karte für Papa</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Schild;font-weight:700;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
+*{box-sizing:border-box;min-width:0}
+:root{--w:min(100vw - 32px,560px);--m:calc(var(--w)/210)}
+body{margin:0;background:#dfe9f3;color:#0d1f33;font:17px/1.5 Barlow,Arial,sans-serif}
+.oben{max-width:592px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Schild,Arial,sans-serif;line-height:1.1;margin:0 0 10px}h1{font-size:34px}
+.oben ol{padding-left:22px;margin:10px 0 18px}.oben li{margin-bottom:6px}
+button{font:600 18px Barlow,Arial,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:8px;background:#0b4da2;color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:2px}
+#ziel{overflow-wrap:anywhere;font-weight:600}
+.warn{background:#ffd21f;border-radius:8px;padding:14px 16px}
+[hidden]{display:none!important}
+.blatt{width:var(--w);height:calc(var(--m)*296);margin:0 auto 40px;background:#fff;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));overflow:hidden;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blatt>section{position:relative;overflow:hidden;padding:calc(var(--m)*11)}
+.kopf{transform:rotate(180deg)}
+.blatt p{margin:0}
+.code{display:grid;align-content:center;justify-items:center;text-align:center;gap:calc(var(--m)*5)}
+.tafel{background:#0b4da2;border-radius:calc(var(--m)*4);padding:calc(var(--m)*1.6);width:calc(var(--m)*78);color:#fff}
+.tafel>div{border:calc(var(--m)*.9) solid #fff;border-radius:calc(var(--m)*2.7);padding:calc(var(--m)*4);display:grid;gap:calc(var(--m)*3.4)}
+.tafel b{font:700 calc(var(--m)*10)/1 Schild,Arial,sans-serif}
+#qr{background:#fff;border-radius:calc(var(--m)*1.5);display:block;width:100%;aspect-ratio:1}
+.code p{font-size:calc(var(--m)*5);line-height:1.35}
+.gruss{padding-top:calc(var(--m)*18)!important}
+.gruss h2{font-size:calc(var(--m)*11)}
+.gruss p{font-size:calc(var(--m)*5.4);line-height:1.4}
+.ruck{display:grid;align-content:end;justify-items:center;text-align:center;font-size:calc(var(--m)*4);line-height:1.4;color:#4a5b6e}
+.vorn{padding:0!important}.vorn svg{position:absolute;inset:0;width:100%;height:100%}
+.falz{position:absolute;background:#9aa8b6}
+.a{left:0;top:50%;width:calc(var(--m)*6);height:1px}.b{right:0;top:50%;width:calc(var(--m)*6);height:1px}.c{top:0;left:50%;height:calc(var(--m)*6);width:1px}
+@page{size:A4 portrait;margin:0}
+@media print{:root{--w:210mm}body{background:#fff}.oben{display:none}.blatt{margin:0}}
+</style>
+</head>
+<body>
+<div class="oben">
+  <h1>Karte für Papa</h1>
+  <div id="falsch" class="warn" hidden>Diese Seite braucht den echten Link deiner App. Lade zuerst den Ordner hoch und öffne dann <b>deinen Link + /karte.html</b>.</div>
+  <div id="ok" hidden>
+    <p>Der QR-Code führt zu: <span id="ziel"></span></p>
+    <ol>
+      <li>Scanne den Code unten einmal selbst mit dem Handy.</li>
+      <li>Drucke das Blatt einseitig auf A4, in Farbe und in Originalgröße.</li>
+      <li>Falte die obere Hälfte nach hinten, dann die linke Hälfte nach hinten. Das Schild ist jetzt vorne.</li>
+      <li>Innen links ist Platz, damit du selbst etwas dazuschreibst.</li>
+    </ol>
+    <button id="druck">Karte drucken</button>
+  </div>
+</div>
+<div class="blatt" id="blatt" hidden>
+  <section class="kopf code"><div class="tafel"><div><b>Papas Zentrale</b><svg id="qr" role="img" aria-label="QR-Code zur App" shape-rendering="crispEdges"></svg></div></div><p>Handykamera draufhalten<br>und den Link antippen</p></section>
+  <section class="kopf gruss"><h2>Lieber Papa,</h2><p>dein Geschenk passt in die Hosentasche, und es gibt es nur ein einziges Mal.</p></section>
+  <section class="ruck"><p>Ein Einzelstück für Papa<br>Weihnachten 2026, von Laurin</p></section>
+  <section class="vorn"><svg viewBox="0 0 400 564" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Autobahnschild im Schnee: Frohe Weihnachten, Papa">
+    <defs><linearGradient id="hi" x2="0" y2="1"><stop stop-color="#071633"/><stop offset="1" stop-color="#2a5796"/></linearGradient></defs>
+    <path d="M0 0H400V564H0Z" fill="url(#hi)"/><circle cx="322" cy="76" r="27" fill="#fdf3cf"/><circle cx="311" cy="69" r="25" fill="#0c2148"/>
+    <g fill="#fff" id="sterne"></g>
+    <path d="M0 392Q120 330 250 366T400 344V564H0Z" fill="#6f95c4"/><path d="M0 432Q110 386 240 418T400 402V564H0Z" fill="#b5cde8"/>
+    <g id="tannen"></g><path d="M0 478Q130 440 270 466T400 456V564H0Z" fill="#eef5fc"/>
+    <g fill="#8b98a6"><path d="M98 300h10v182H98zM292 300h10v180H292z"/></g>
+    <rect x="44" y="170" width="312" height="162" rx="14" fill="#0b4da2"/><rect x="51" y="177" width="298" height="148" rx="10" fill="none" stroke="#fff" stroke-width="3.500"/>
+    <path d="M44 177Q48 158 74 162Q110 151 152 160Q204 152 254 161Q302 152 332 160Q353 157 356 177Q326 169 294 175Q242 167 202 174Q140 168 100 175Q66 169 44 177Z" fill="#fff"/>
+    <g fill="#fff" font-family="Schild,Arial,sans-serif" font-weight="700" font-size="36"><text x="68" y="222">Frohe</text><text x="68" y="262">Weihnachten</text><text x="68" y="306">Papa</text><text x="332" y="262" text-anchor="end">24.</text><text x="332" y="306" text-anchor="end">12.</text></g>
+    <g fill="#fff" id="flocken"></g></svg></section>
+  <i class="falz a"></i><i class="falz b"></i><i class="falz c"></i>
+</div>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),netz=/^https?:$/.test(location.protocol),ziel=new URL('./',location.href).href.split(/[?#]/)[0];
+$(netz?'ok':'falsch').hidden=false;$('blatt').hidden=!netz;$('ziel').textContent=ziel;
+const q=qrcode(0,'M');q.addData(ziel);q.make();const n=q.getModuleCount(),r=4;let d='';
+for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+r} ${y+r}h1v1h-1z`;
+$('qr').setAttribute('viewBox',`0 0 ${n+2*r} ${n+2*r}`);$('qr').innerHTML=`<path d="${d}" fill="#000"/>`;
+const tanne=(x,y,g)=>{let o='';for(let i=0;i<3;i++){const w=g*(.3+.16*i),t=y-g+i*g*.24;o+=`<path d="M${x} ${t}L${x+w} ${t+g*.42}H${x-w}Z" fill="#17425a"/><path d="M${x} ${t}L${x+w*.5} ${t+g*.2}Q${x} ${t+g*.12} ${x-w*.5} ${t+g*.2}Z" fill="#f4f9fe"/>`}return o};
+$('tannen').innerHTML=[[22,464,120],[72,458,76],[346,452,104],[392,456,80]].map(a=>tanne(...a)).join('');
+$('sterne').innerHTML=Array.from({length:18},(_,i)=>`<circle cx="${(i*83+17)%400}" cy="${(i*47+14)%150}" r="${1+i%3*.4}"/>`).join('');
+$('flocken').innerHTML=Array.from({length:34},(_,i)=>`<circle cx="${(i*61+23)%400}" cy="${i%2?(i*37)%160:345+(i*29)%200}" r="${1.6+i%4*.6}" opacity="${.6+i%3*.2}"/>`).join('');
+$('druck').onclick=()=>print();
+}
+</script>
+</body>
+</html>
